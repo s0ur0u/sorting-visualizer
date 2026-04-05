@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, RotateCcw, Shuffle, StepForward } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
+// import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 
 const ALGORITHMS = {
   bubble: "Bubble Sort",
@@ -300,11 +299,11 @@ export default function SortingVisualizerApp() {
     setArray(randomArray(size));
   };
 
-  const handleSizeChange = (next) => {
-    const newSize = next[0];
-    setSize(newSize);
-    setArray(randomArray(newSize));
-  };
+  // const handleSizeChange = (next) => {
+  //   const newSize = next[0];
+  //   setSize(newSize);
+  //   setArray(randomArray(newSize));
+  // };
 
   const stepForward = () => {
     setIsPlaying(false);
@@ -412,8 +411,8 @@ export default function SortingVisualizerApp() {
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Sorting Algorithm Visualizer</h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">Sorting Algorithm Visualizer</h1>
+            <p className="mt-1 text-lg text-slate-600">
               Watch how Bubble Sort, Insertion Sort, Quicksort, Merge Sort, and Heap Sort transform the same array step by step.
             </p>
           </div>
@@ -478,7 +477,25 @@ export default function SortingVisualizerApp() {
                   <span className="font-medium">Array Size</span>
                   <span className="text-slate-500">{size}</span>
                 </div>
-                <Slider min={8} max={60} step={1} value={[size]} onValueChange={handleSizeChange} />
+                <input
+                  type="range"
+                  min="8"
+                  max="60"
+                  step="1"
+                  value={size}
+                  onChange={(e) => setSize(Number(e.target.value))}
+                  onMouseUp={() => {
+                    setArray(randomArray(size));
+                    setStepIndex(0);
+                    setIsPlaying(false);
+                  }}
+                  onTouchEnd={() => {
+                    setArray(randomArray(size));
+                    setStepIndex(0);
+                    setIsPlaying(false);
+                  }}
+                  className="w-full accent-black cursor-pointer"
+                />
               </div>
 
               <div className="space-y-3">
@@ -486,7 +503,15 @@ export default function SortingVisualizerApp() {
                   <span className="font-medium">Animation Speed</span>
                   <span className="text-slate-500">{speed}</span>
                 </div>
-                <Slider min={40} max={500} step={10} value={[speed]} onValueChange={(v) => setSpeed(v[0])} />
+                <input
+                  type="range"
+                  min="40"
+                  max="500"
+                  step="10"
+                  value={speed}
+                  onChange={(e) => setSpeed(Number(e.target.value))}
+                  className="w-full accent-black cursor-pointer"
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
@@ -535,15 +560,17 @@ export default function SortingVisualizerApp() {
                 <CardTitle>Timeline</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <Slider
-                  min={0}
+                <input
+                  type="range"
+                  min="0"
                   max={Math.max(totalSteps - 1, 0)}
-                  step={1}
-                  value={[stepIndex]}
-                  onValueChange={(v) => {
+                  step="1"
+                  value={stepIndex}
+                  onChange={(e) => {
                     setIsPlaying(false);
-                    setStepIndex(v[0]);
+                    setStepIndex(Number(e.target.value));
                   }}
+                  className="w-full accent-black cursor-pointer"
                 />
               </CardContent>
             </Card>
